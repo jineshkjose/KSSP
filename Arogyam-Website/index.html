@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ആരോഗ്യകരമായ വിഭവങ്ങൾ · Healthy Recipes – KSSP Arogyam</title>
+<meta property="og:image" content="images/00-cover.jpg">
+<meta name="description" content="KSSP Arogyam – healthy recipes with nutrition values, in Malayalam and English.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --green:#3f6b45; --green-2:#5c8a5f; --leaf:#e7efe2; --leaf-2:#f3f7ef;
+    --ink:#1f2a22; --muted:#5b6a5e; --line:#d5e0cf; --paper:#fbfcf9; --accent:#b5651d;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans Malayalam",system-ui,sans-serif;font-size:17px;line-height:1.65}
+  h1,h2,h3{font-family:"Manjari","Noto Sans Malayalam",sans-serif;line-height:1.3;margin:0}
+  a{color:var(--green)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:#2f5535 var(--cover) right center/cover no-repeat;color:#fff;padding:22px 0 56px;position:relative;overflow:hidden}
+  header.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,72,44,.97) 0%,rgba(47,85,53,.9) 38%,rgba(47,85,53,.35) 75%,rgba(47,85,53,.15) 100%)}
+  header.hero .wrap{position:relative;z-index:1}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .org{font-size:14px;letter-spacing:.02em;opacity:.9}
+  .langs{display:flex;background:rgba(20,40,24,.55);backdrop-filter:blur(4px);border-radius:999px;padding:3px}
+  .langs button{border:0;background:transparent;color:#fff;font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:#fff;color:var(--green);font-weight:600}
+  .hero h1{font-size:clamp(34px,6vw,56px);font-weight:700;margin-top:34px}
+  .motto{font-size:clamp(16px,2.2vw,20px);max-width:720px;margin:10px 0 24px;opacity:.95}
+  .dl{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;
+    padding:10px 18px;border-radius:10px;border:1.5px solid #fff}
+  .btn.primary{background:#fff;color:var(--green)}
+  .btn.ghost{color:#fff}
+  .btn svg{width:18px;height:18px}
+
+  .list{margin-top:-26px;margin-bottom:26px;position:relative;z-index:1}
+  .list .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 6px 24px rgba(40,70,40,.08)}
+  .list h2{font-size:22px;color:var(--green);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .list h2 small{font-family:"Noto Sans Malayalam",sans-serif;font-size:14px;color:var(--muted);font-weight:400}
+  .list ol{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+  .list li a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:10px 10px 10px 14px;line-height:1.4;border-radius:10px;background:var(--leaf-2);border:1px solid transparent}
+  .list li a:hover{border-color:var(--green-2);background:var(--leaf)}
+  .thumb{flex:0 0 46px;height:46px;border-radius:10px;object-fit:cover;background:var(--leaf)}
+  .tw{position:relative;flex:0 0 46px;height:46px}
+  .tw .num{position:absolute;left:-6px;top:-6px;width:22px;height:22px;font-size:11px;border:2px solid #fff}
+  .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+
+  main{padding:28px 0 10px}
+  .recipe{background:#fff;border:1px solid var(--line);border-radius:18px;margin:0 0 22px;overflow:hidden;scroll-margin-top:16px}
+  .photo{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:center 62%;background:var(--leaf)}
+  .r-head{padding:20px 24px 14px;background:linear-gradient(180deg,var(--leaf),#fff);border-bottom:1px solid var(--line)}
+  .r-head h2{font-size:clamp(24px,3.4vw,30px);color:var(--green);display:flex;gap:12px;align-items:center}
+  .r-head h2 .num{flex-basis:34px;height:34px;font-size:15px;font-family:"Noto Sans Malayalam",sans-serif}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size:13px;padding:2px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+  .serving{font-size:14px;color:var(--muted);margin-top:8px}
+  .r-body{display:grid;grid-template-columns:1.25fr 1fr;gap:0}
+  .r-main{padding:18px 24px 22px}
+  .r-side{padding:18px 22px 22px;background:var(--leaf-2);border-left:1px solid var(--line)}
+  h3{font-size:18px;color:var(--green);margin:6px 0 8px}
+  .r-main h3:not(:first-child){margin-top:18px}
+  ul.ing{margin:0;padding-left:20px}
+  ul.ing li{margin:3px 0}
+  ol.steps{margin:0;padding-left:22px}
+  ol.steps li{margin:4px 0}
+  table.nut{width:100%;border-collapse:collapse;font-size:15px}
+  table.nut td{padding:6px 0;border-bottom:1px dashed var(--line)}
+  table.nut td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+  table.nut tr:first-child td{font-size:17px;border-bottom:1.5px solid var(--green-2)}
+  .bd{margin-top:14px}
+  .bd h4{font-size:14px;margin:0 0 4px;color:var(--muted);font-weight:600}
+  .bd table.nut tr:first-child td{font-size:15px;border-bottom:1px dashed var(--line)}
+  .notes{margin-top:16px;padding:12px 14px;border-left:4px solid var(--accent);background:#fff8ef;border-radius:0 10px 10px 0}
+  .notes h3{color:var(--accent);font-size:16px;margin:0 0 4px}
+  .notes ul{margin:0;padding-left:18px}
+  .notes li{margin:3px 0}
+  .totop{display:block;text-align:right;font-size:13px;padding:0 24px 12px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:20px 0 40px;color:var(--muted);font-size:14px}
+  footer .dl .btn{border-color:var(--green);color:var(--green)}
+  footer .dl .btn.primary{background:var(--green);color:#fff}
+
+  @media (max-width:760px){
+    header.hero::before{background:linear-gradient(180deg,rgba(38,72,44,.92),rgba(47,85,53,.82))}
+    .recipe .photo{aspect-ratio:4/3}
+    .r-body{grid-template-columns:1fr}
+    .r-side{border-left:0;border-top:1px solid var(--line)}
+  }
+  @media print{
+    header.hero{background:#fff;color:var(--ink);padding:0}
+    .langs,.dl,.totop{display:none}
+    .recipe{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="org" id="org"></div>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ml">മലയാളം</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+    </div>
+    <h1 id="title"></h1>
+    <p class="motto" id="motto"></p>
+    <div class="dl" id="dl-top"></div>
+  </div>
+</header>
+
+<div class="wrap list" id="top">
+  <div class="card">
+    <h2><span id="list-title"></span><small id="list-count"></small></h2>
+    <ol id="toc"></ol>
+  </div>
+</div>
+
+<main class="wrap" id="recipes"></main>
+
+<footer>
+  <div class="wrap">
+    <p id="disclaimer"></p>
+    <div class="dl" id="dl-bottom"></div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var D = window.AROGYAM;
+  var PDF = { ml: "downloads/Arogyam-Healthy-Recipes-Malayalam.pdf", en: "downloads/Arogyam-Healthy-Recipes-English.pdf" };
+  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function getLang(){
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q === "ml" || q === "en") return q;
+    try { var s = localStorage.getItem("arogyam-lang"); if (s === "ml" || s === "en") return s; } catch(e){}
+    return "ml";
+  }
+  function nutTable(rows){
+    return '<table class="nut">' + rows.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join("") + '</table>';
+  }
+  function dlButtons(t, lang){
+    var first = lang === "en" ? "en" : "ml", second = first === "ml" ? "en" : "ml";
+    var label = { ml: t.downloadMl, en: t.downloadEn };
+    return '<a class="btn primary" href="'+PDF[first]+'" download>'+icon+esc(label[first])+'</a>' +
+           '<a class="btn ghost" href="'+PDF[second]+'" download>'+icon+esc(label[second])+'</a>';
+  }
+
+  function render(lang){
+    var t = D.ui[lang];
+    document.documentElement.lang = lang;
+    document.querySelector("header.hero").style.setProperty("--cover", "url(" + D.cover + ")");
+    document.getElementById("org").textContent = t.org;
+    document.getElementById("title").textContent = t.title;
+    document.getElementById("motto").textContent = t.motto;
+    document.getElementById("list-title").textContent = t.list;
+    document.getElementById("list-count").textContent = D.recipes.length + " " + t.count;
+    document.getElementById("disclaimer").textContent = t.disclaimer;
+    document.getElementById("dl-top").innerHTML = dlButtons(t, lang);
+    document.getElementById("dl-bottom").innerHTML = dlButtons(t, lang);
+    document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
+
+    document.getElementById("toc").innerHTML = D.recipes.map(function(r, i){
+      return '<li><a href="#'+r.id+'"><span class="tw"><img class="thumb" src="'+r.image+'" alt="" loading="lazy"><span class="num">'+(i+1)+'</span></span><span>'+esc(r[lang].title)+'</span></a></li>';
+    }).join("");
+
+    document.getElementById("recipes").innerHTML = D.recipes.map(function(r, i){
+      var x = r[lang], main = "";
+      if (x.ingredients.length) main += '<h3>'+esc(t.ingredients)+'</h3><ul class="ing">' + x.ingredients.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("") + '</ul>';
+      if (x.method.length) main += '<h3>'+esc(t.method)+'</h3><ol class="steps">' + x.method.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("") + '</ol>';
+      if (x.notes.length) main += '<div class="notes"><h3>'+esc(t.notes)+'</h3><ul>' + x.notes.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("") + '</ul></div>';
+      var side = '<h3>'+esc(t.nutrition)+'</h3>' + nutTable(x.nutrition);
+      if (x.breakdown) side += '<div class="bd"><h4>'+esc(t.breakdown)+'</h4>' + nutTable(x.breakdown) + '</div>';
+      return '<article class="recipe" id="'+r.id+'">' +
+        '<img class="photo" src="'+r.image+'" alt="'+esc(x.title)+'" loading="lazy">' +
+        '<div class="r-head"><h2><span class="num">'+(i+1)+'</span>'+esc(x.title)+'</h2>' +
+        '<div class="tags">' + x.tags.map(function(g){ return '<span class="tag">'+esc(g)+'</span>'; }).join("") + '</div>' +
+        '<div class="serving">'+esc(x.serving)+'</div></div>' +
+        '<div class="r-body"><div class="r-main">'+main+'</div><aside class="r-side">'+side+'</aside></div>' +
+        '<a class="totop" href="#top">↑ '+esc(t.top)+'</a></article>';
+    }).join("");
+  }
+
+  var lang = getLang();
+  render(lang);
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      lang = b.dataset.lang;
+      try { localStorage.setItem("arogyam-lang", lang); } catch(e){}
+      var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+      render(lang);
+    });
+  });
+})();
+</script>
+</body>
+</html>
