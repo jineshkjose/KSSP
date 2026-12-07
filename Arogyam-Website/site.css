@@ -173,11 +173,11 @@ table.t th{background:var(--leaf);color:var(--green-d);font-size:15px}
 .disc{font-size:13px;opacity:.8;margin-top:10px}
 
 /* responsive */
-@media (max-width:1320px){
+@media (max-width:1600px){
   .brand .bt{display:none}
   .menu a{padding:7px 9px;font-size:14.5px}
 }
-@media (max-width:1100px){
+@media (max-width:1440px){
   .burger{display:block}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:8px 16px 14px;box-shadow:0 10px 20px rgba(0,0,0,.06)}
   .menu.open{display:flex}
@@ -205,3 +205,29 @@ table.t th{background:var(--leaf);color:var(--green-d);font-size:15px}
   .site-head,.site-foot,.btns,.subnav,.langs{display:none}
   section.block{break-inside:avoid-page}
 }
+
+/* videos */
+.yt{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92;transition:opacity .2s}
+.yt:hover img{opacity:1}
+.yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%)}
+.yt-play svg{width:100%;height:100%}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vblock{margin-top:26px;display:grid;grid-template-columns:1fr 1.3fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid #e00;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.vb-k{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:#c00}
+.vb-k svg{width:16px;height:16px}
+.vblock h3{font-size:22px;color:var(--green-d);margin:6px 0}
+.vblock p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.vblock a{font-weight:600;font-size:15px}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);scroll-margin-top:90px}
+.vcard .yt{border-radius:0}
+.vc-body{display:flex;gap:12px;align-items:flex-start;padding:14px 16px}
+.vc-body h3{font-size:20px;color:var(--green-d)}
+.vc-body p{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+.soon-card{display:flex}
+.soon-card .soon{flex:1;display:flex;flex-direction:column;justify-content:center;border:0}
+@media (max-width:900px){.vblock{grid-template-columns:1fr}}
+@media (max-width:700px){.vgrid{grid-template-columns:1fr}}
+.site-head .wrap{max-width:1480px}
+@media (min-width:1441px){.brand .bt{display:none}}

@@ -37,6 +37,20 @@
       menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ menu.classList.remove("open"); }); });
     }
 
+    // YouTube: load the player only when clicked (keeps pages fast)
+    document.querySelectorAll(".yt").forEach(function(box){
+      function play(){
+        if (box.querySelector("iframe")) return;
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.id + "?autoplay=1&rel=0";
+        f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        f.allowFullscreen = true; f.title = box.getAttribute("aria-label") || "YouTube video";
+        box.innerHTML = ""; box.appendChild(f);
+      }
+      box.addEventListener("click", play);
+      box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); play(); } });
+    });
+
     // Plate tabs (men / women)
     document.querySelectorAll("[data-tabs]").forEach(function(box){
       var btns = box.querySelectorAll(".tabs button");
