@@ -19,7 +19,8 @@ window.AROGYAM = {
       downloadEn: "English PDF",
       disclaimer: "പോഷകമൂല്യങ്ങൾ ഏകദേശ കണക്കുകൾ മാത്രമാണ്. പ്രമേഹം പോലുള്ള രോഗങ്ങളുള്ളവർ ഭക്ഷണക്രമം മാറ്റുന്നതിന് മുൻപ് ഡോക്ടറുടെയോ ഡയറ്റീഷ്യന്റെയോ ഉപദേശം തേടുക.",
       top: "മുകളിലേക്ക്",
-      count: "വിഭവങ്ങൾ"
+      count: "വിഭവങ്ങൾ",
+      credit: "വികസിപ്പിച്ചത്: കേരള ശാസ്ത്രസാഹിത്യ പരിഷത്ത്, ആര്യമ്പാടം യൂണിറ്റ് · jineshkjose.github.io/KSSP/Arogyam-Website"
     },
     en: {
       lang: "English",
@@ -37,7 +38,8 @@ window.AROGYAM = {
       downloadEn: "English PDF",
       disclaimer: "Nutrition values are approximate. People with diabetes or other conditions should consult a doctor or dietitian before changing their diet.",
       top: "Back to top",
-      count: "recipes"
+      count: "recipes",
+      credit: "Developed by Kerala Sasthra Sahithya Parishad, Aryampadam Unit · jineshkjose.github.io/KSSP/Arogyam-Website"
     }
   },
   recipes: [

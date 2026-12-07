@@ -1,204 +1,69 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="ml" data-lang="ml">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ആരോഗ്യകരമായ വിഭവങ്ങൾ · Healthy Recipes – KSSP Arogyam</title>
+<title>ഹോം – ആരോഗ്യഗ്രാമം · KSSP</title>
+<meta name="title-ml" content="ഹോം – ആരോഗ്യഗ്രാമം · KSSP">
+<meta name="title-en" content="Home – Arogya Gramam · KSSP">
+<meta name="description" content="ആരോഗ്യഗ്രാമം – കേരള ശാസ്ത്രസാഹിത്യ പരിഷത്ത്. Lifestyle diseases, healthy food and recipes in Malayalam and English.">
 <meta property="og:image" content="images/00-cover.jpg">
-<meta name="description" content="KSSP Arogyam – healthy recipes with nutrition values, in Malayalam and English.">
+<link rel="icon" href="images/logo/arogyagramam.png">
 <link rel="stylesheet" href="fonts.css">
-<style>
-  :root{
-    --green:#3f6b45; --green-2:#5c8a5f; --leaf:#e7efe2; --leaf-2:#f3f7ef;
-    --ink:#1f2a22; --muted:#5b6a5e; --line:#d5e0cf; --paper:#fbfcf9; --accent:#b5651d;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Noto Sans Malayalam",system-ui,sans-serif;font-size:17px;line-height:1.65}
-  h1,h2,h3{font-family:"Manjari","Noto Sans Malayalam",sans-serif;line-height:1.3;margin:0}
-  a{color:var(--green)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+<link rel="stylesheet" href="site.css">
 
-  header.hero{background:#2f5535 var(--cover) right center/cover no-repeat;color:#fff;padding:22px 0 56px;position:relative;overflow:hidden}
-  header.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,72,44,.97) 0%,rgba(47,85,53,.9) 38%,rgba(47,85,53,.35) 75%,rgba(47,85,53,.15) 100%)}
-  header.hero .wrap{position:relative;z-index:1}
-  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .org{font-size:14px;letter-spacing:.02em;opacity:.9}
-  .langs{display:flex;background:rgba(20,40,24,.55);backdrop-filter:blur(4px);border-radius:999px;padding:3px}
-  .langs button{border:0;background:transparent;color:#fff;font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
-  .langs button[aria-pressed="true"]{background:#fff;color:var(--green);font-weight:600}
-  .hero h1{font-size:clamp(34px,6vw,56px);font-weight:700;margin-top:34px}
-  .motto{font-size:clamp(16px,2.2vw,20px);max-width:720px;margin:10px 0 24px;opacity:.95}
-  .dl{display:flex;gap:10px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;
-    padding:10px 18px;border-radius:10px;border:1.5px solid #fff}
-  .btn.primary{background:#fff;color:var(--green)}
-  .btn.ghost{color:#fff}
-  .btn svg{width:18px;height:18px}
-
-  .list{margin-top:-26px;margin-bottom:26px;position:relative;z-index:1}
-  .list .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 6px 24px rgba(40,70,40,.08)}
-  .list h2{font-size:22px;color:var(--green);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .list h2 small{font-family:"Noto Sans Malayalam",sans-serif;font-size:14px;color:var(--muted);font-weight:400}
-  .list ol{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-  .list li a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:10px 10px 10px 14px;line-height:1.4;border-radius:10px;background:var(--leaf-2);border:1px solid transparent}
-  .list li a:hover{border-color:var(--green-2);background:var(--leaf)}
-  .thumb{flex:0 0 46px;height:46px;border-radius:10px;object-fit:cover;background:var(--leaf)}
-  .tw{position:relative;flex:0 0 46px;height:46px}
-  .tw .num{position:absolute;left:-6px;top:-6px;width:22px;height:22px;font-size:11px;border:2px solid #fff}
-  .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
-
-  main{padding:28px 0 10px}
-  .recipe{background:#fff;border:1px solid var(--line);border-radius:18px;margin:0 0 22px;overflow:hidden;scroll-margin-top:16px}
-  .photo{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:center 62%;background:var(--leaf)}
-  .r-head{padding:20px 24px 14px;background:linear-gradient(180deg,var(--leaf),#fff);border-bottom:1px solid var(--line)}
-  .r-head h2{font-size:clamp(24px,3.4vw,30px);color:var(--green);display:flex;gap:12px;align-items:center}
-  .r-head h2 .num{flex-basis:34px;height:34px;font-size:15px;font-family:"Noto Sans Malayalam",sans-serif}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .tag{font-size:13px;padding:2px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
-  .serving{font-size:14px;color:var(--muted);margin-top:8px}
-  .r-body{display:grid;grid-template-columns:1.25fr 1fr;gap:0}
-  .r-main{padding:18px 24px 22px}
-  .r-side{padding:18px 22px 22px;background:var(--leaf-2);border-left:1px solid var(--line)}
-  h3{font-size:18px;color:var(--green);margin:6px 0 8px}
-  .r-main h3:not(:first-child){margin-top:18px}
-  ul.ing{margin:0;padding-left:20px}
-  ul.ing li{margin:3px 0}
-  ol.steps{margin:0;padding-left:22px}
-  ol.steps li{margin:4px 0}
-  table.nut{width:100%;border-collapse:collapse;font-size:15px}
-  table.nut td{padding:6px 0;border-bottom:1px dashed var(--line)}
-  table.nut td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
-  table.nut tr:first-child td{font-size:17px;border-bottom:1.5px solid var(--green-2)}
-  .bd{margin-top:14px}
-  .bd h4{font-size:14px;margin:0 0 4px;color:var(--muted);font-weight:600}
-  .bd table.nut tr:first-child td{font-size:15px;border-bottom:1px dashed var(--line)}
-  .notes{margin-top:16px;padding:12px 14px;border-left:4px solid var(--accent);background:#fff8ef;border-radius:0 10px 10px 0}
-  .notes h3{color:var(--accent);font-size:16px;margin:0 0 4px}
-  .notes ul{margin:0;padding-left:18px}
-  .notes li{margin:3px 0}
-  .totop{display:block;text-align:right;font-size:13px;padding:0 24px 12px;color:var(--muted)}
-
-  footer{border-top:1px solid var(--line);margin-top:20px;padding:20px 0 40px;color:var(--muted);font-size:14px}
-  footer .dl .btn{border-color:var(--green);color:var(--green)}
-  footer .dl .btn.primary{background:var(--green);color:#fff}
-
-  @media (max-width:760px){
-    header.hero::before{background:linear-gradient(180deg,rgba(38,72,44,.92),rgba(47,85,53,.82))}
-    .recipe .photo{aspect-ratio:4/3}
-    .r-body{grid-template-columns:1fr}
-    .r-side{border-left:0;border-top:1px solid var(--line)}
-  }
-  @media print{
-    header.hero{background:#fff;color:var(--ink);padding:0}
-    .langs,.dl,.totop{display:none}
-    .recipe{break-inside:avoid}
-  }
-</style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <div class="topbar">
-      <div class="org" id="org"></div>
-      <div class="langs" role="group" aria-label="Language">
-        <button type="button" data-lang="ml">മലയാളം</button>
-        <button type="button" data-lang="en">English</button>
-      </div>
-    </div>
-    <h1 id="title"></h1>
-    <p class="motto" id="motto"></p>
-    <div class="dl" id="dl-top"></div>
-  </div>
-</header>
-
-<div class="wrap list" id="top">
-  <div class="card">
-    <h2><span id="list-title"></span><small id="list-count"></small></h2>
-    <ol id="toc"></ol>
-  </div>
+<header class="site-head"><div class="wrap nav">
+<a class="brand" href="index.html"><img class="ag" src="images/logo/arogyagramam.png" alt="ആരോഗ്യഗ്രാമം"><img class="kssp" src="images/logo/kssp.png" alt="KSSP">
+<span class="bt"><span class="ml">ആരോഗ്യഗ്രാമം</span><span class="en">Arogya Gramam</span><small><span class="ml">കേരള ശാസ്ത്രസാഹിത്യ പരിഷത്ത്</span><span class="en">Kerala Sasthra Sahithya Parishad</span></small></span></a>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<ul class="menu"><li><a href="index.html" aria-current="page"><span class="ml">ഹോം</span><span class="en">Home</span></a></li><li><a href="lifestyle.html"><span class="ml">ജീവിതശൈലി രോഗങ്ങൾ</span><span class="en">Lifestyle Diseases</span></a></li><li><a href="food.html"><span class="ml">ഭക്ഷണവും പോഷണവും</span><span class="en">Food & Nutrition</span></a></li><li><a href="recipes.html"><span class="ml">ആരോഗ്യകരമായ വിഭവങ്ങൾ</span><span class="en">Healthy Recipes</span></a></li><li><a href="apps.html"><span class="ml">ആപ്പുകൾ & ഡൗൺലോഡ്</span><span class="en">Apps & Downloads</span></a></li></ul>
+<div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ml">മലയാളം</button><button type="button" data-lang="en">English</button></div>
+</div></header>
+<main>
+<div class="hero" style="background-image:url(images/00-cover.jpg)"><div class="wrap">
+<div class="kicker"><span class="ml"><span>കേരള ശാസ്ത്രസാഹിത്യ പരിഷത്ത്</span><span>തൃശൂർ ജില്ലാ സമ്മേളനം</span><span>വടക്കാഞ്ചേരി മേഖല – ഏപ്രിൽ 2027</span></span><span class="en"><span>Kerala Sasthra Sahithya Parishad</span><span>Thrissur District Conference</span><span>Wadakkanchery Region – April 2027</span></span></div>
+<h1><span class="ml">ആരോഗ്യഗ്രാമം</span><span class="en">Arogya Gramam</span></h1>
+<div class="sub"><span class="ml">വീട്ടുമുറ്റസദസ്സ്</span><span class="en">Courtyard Gatherings for a Healthy Village</span></div>
+<p class="lead"><span class="ml">ജീവിതശൈലി രോഗങ്ങളെ അറിയാം, ശാസ്ത്രീയമായി കഴിക്കാം, ആരോഗ്യത്തോടെ ജീവിക്കാം.</span><span class="en">Know lifestyle diseases, eat scientifically, live healthily.</span></p>
+<div class="btns"><a class="btn solid" href="recipes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg><span class="ml">ആരോഗ്യകരമായ വിഭവങ്ങൾ</span><span class="en">Healthy Recipes</span></a><a class="btn" href="apps.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><span class="ml">KSSP ആരോഗ്യം ആപ്പ്</span><span class="en">KSSP Arogyam App</span></a></div>
+</div></div><div class="wrap"><div class="tiles"><a class="tile" href="lifestyle.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><h3><span class="ml">ജീവിതശൈലി രോഗങ്ങൾ</span><span class="en">Lifestyle Diseases</span></h3><p><span class="ml">പ്രമേഹം, രക്തസമ്മർദ്ദം, കൊളസ്ട്രോൾ, പൊണ്ണത്തടി – കാരണങ്ങളും പ്രതിരോധവും. BMI കാൽക്കുലേറ്റർ.</span><span class="en">Diabetes, BP, cholesterol and obesity – causes and prevention. BMI calculator.</span></p><span class="go"><span class="ml">കാണുക →</span><span class="en">Open →</span></span></a><a class="tile" href="food.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg></span><h3><span class="ml">ഭക്ഷണവും പോഷണവും</span><span class="en">Food & Nutrition</span></h3><p><span class="ml">കലോറി, പോഷകങ്ങൾ, കേരളീയ ഭക്ഷണ പ്ലേറ്റുകൾ, ആരോഗ്യകരമായ ഭക്ഷണം.</span><span class="en">Calories, nutrients, Kerala meal plates and healthy eating.</span></p><span class="go"><span class="ml">കാണുക →</span><span class="en">Open →</span></span></a><a class="tile" href="recipes.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg></span><h3><span class="ml">ആരോഗ്യകരമായ വിഭവങ്ങൾ</span><span class="en">Healthy Recipes</span></h3><p><span class="ml">10 വിഭവങ്ങൾ, പോഷകമൂല്യങ്ങൾ സഹിതം. PDF ഡൗൺലോഡ് ചെയ്യാം.</span><span class="en">10 recipes with nutrition values. Download as PDF.</span></p><span class="go"><span class="ml">കാണുക →</span><span class="en">Open →</span></span></a><a class="tile" href="apps.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h3><span class="ml">ആപ്പുകൾ & ഡൗൺലോഡ്</span><span class="en">Apps & Downloads</span></h3><p><span class="ml">KSSP ആരോഗ്യം Android ആപ്പ്, PDF-കൾ, BMI ഷീറ്റ്.</span><span class="en">KSSP Arogyam Android app, PDFs and BMI sheet.</span></p><span class="go"><span class="ml">കാണുക →</span><span class="en">Open →</span></span></a></div></div>
+<section class="block" id="health"><div class="wrap">
+<div class="sec-head"><h2><span class="ml">എന്താണ് ആരോഗ്യം?</span><span class="en">What is health?</span></h2></div>
+<p class="intro"><span class="ml">ലോകാരോഗ്യ സംഘടനയുടെ (WHO) നിർവചനം അനുസരിച്ച് ആരോഗ്യത്തിന് മൂന്ന് തലങ്ങളുണ്ട്.</span><span class="en">According to the World Health Organization (WHO), health has three parts.</span></p><div class="grid g3"><div class="card top"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="ml">1. ശാരീരിക സുസ്ഥിതി</span><span class="en">1. Physical well-being</span></h3><p><span class="ml">രോഗങ്ങളോ വൈകല്യങ്ങളോ ഇല്ലാത്ത അവസ്ഥ മാത്രമല്ല, ശരീര വ്യവസ്ഥകളുടെ പൂർണ്ണമായ പ്രവർത്തനം.</span><span class="en">Not just being free of disease or disability, but all body systems working fully.</span></p></div><div class="card top"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z"/></svg></span><span class="ml">2. മാനസിക സുസ്ഥിതി</span><span class="en">2. Mental well-being</span></h3><p><span class="ml">മാനസിക സമ്മർദ്ദങ്ങളെ അതിജീവിക്കാനും ആരോഗ്യകരമായി ചിന്തിക്കാനുമുള്ള കഴിവ്.</span><span class="en">The ability to cope with stress and to think in a healthy way.</span></p></div><div class="card top"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span class="ml">3. സാമൂഹിക സുസ്ഥിതി</span><span class="en">3. Social well-being</span></h3><p><span class="ml">സമൂഹവുമായി നല്ല ബന്ധം പുലർത്താനും സമാധാനത്തോടെ ജീവിക്കാനുമുള്ള സാഹചര്യം.</span><span class="en">Conditions to keep good relations with society and to live in peace.</span></p></div></div><blockquote class="quote"><span class="ml">“രോഗമില്ലാത്ത അവസ്ഥ മാത്രമല്ല, പൂർണ്ണമായ ശാരീരികവും മാനസികവും സാമൂഹികവുമായ സുസ്ഥിതിയാണ് ആരോഗ്യം.”</span><span class="en">“Health is not merely the absence of disease; it is complete physical, mental and social well-being.”</span></blockquote>
+</div></section><section class="block alt" id="achievements"><div class="wrap">
+<div class="sec-head"><h2><span class="ml">കേരളത്തിലെ ആരോഗ്യമേഖലയിലെ നേട്ടങ്ങൾ</span><span class="en">Kerala's health achievements</span></h2></div>
+<p class="intro"><span class="ml">പ്രധാന ആരോഗ്യ സൂചികകളും നേട്ടങ്ങളും</span><span class="en">Key health indicators and achievements</span></p><div class="grid g3"><div class="card top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><div class="stat" style="margin-top:10px">4.4 <small><span class="ml">/ 1000</span><span class="en">/ 1000</span></small></div><div class="stat-label"><span class="ml">ശിശുമരണ നിരക്ക്</span><span class="en">Infant mortality rate</span></div><p style="color:var(--muted);font-size:15px"><span class="ml">താഴ്ന്ന ശിശുമരണ നിരക്ക് കൈവരിക്കാൻ കേരളത്തിന് സാധിച്ചു.</span><span class="en">Kerala has achieved a low infant mortality rate.</span></p></div><div class="card top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><div class="stat" style="margin-top:10px">19 <small><span class="ml">/ 1,00,000</span><span class="en">/ 100,000</span></small></div><div class="stat-label"><span class="ml">മാതൃമരണ നിരക്ക്</span><span class="en">Maternal mortality rate</span></div><p style="color:var(--muted);font-size:15px"><span class="ml">മികച്ച ഗർഭകാല പരിചരണവും താഴ്ന്ന മാതൃമരണ നിരക്കും.</span><span class="en">Good pregnancy care and low maternal mortality.</span></p></div><div class="card top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><div class="stat" style="margin-top:10px">77 <small><span class="ml">വർഷം</span><span class="en">years</span></small></div><div class="stat-label"><span class="ml">ആയുർദൈർഘ്യം</span><span class="en">Life expectancy</span></div><p style="color:var(--muted);font-size:15px"><span class="ml">ദേശീയ ശരാശരിയേക്കാൾ വളരെ ഉയർന്ന ആയുർദൈർഘ്യം.</span><span class="en">Life expectancy much higher than the national average.</span></p></div></div><h3 style="margin:26px 0 12px;color:var(--green-d);font-size:22px"><span class="ml">വിപുലമായ പൊതുജനാരോഗ്യ സംവിധാനം</span><span class="en">A wide public health system</span></h3><div class="grid g3"><div class="card top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 6v6M9 9h6M10 22v-4h4v4"/></svg></span><div class="stat" style="margin-top:10px">1,200+ <small><span class="ml"></span><span class="en"></span></small></div><div class="stat-label"><span class="ml">ആരോഗ്യ കേന്ദ്രങ്ങൾ</span><span class="en">Health centres</span></div><p style="color:var(--muted);font-size:15px"><span class="ml"></span><span class="en"></span></p></div><div class="card top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg></span><div class="stat" style="margin-top:10px">38,525 <small><span class="ml"></span><span class="en"></span></small></div><div class="stat-label"><span class="ml">ആശുപത്രി കിടക്കകൾ</span><span class="en">Hospital beds</span></div><p style="color:var(--muted);font-size:15px"><span class="ml"></span><span class="en"></span></p></div><div class="card top"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="ml">പ്രതിരോധ സംവിധാനം</span><span class="en">Prevention system</span></h3><p><span class="ml">പകർച്ചവ്യാധികളെ വിജയകരമായി നേരിടാൻ ശേഷിയുള്ള ശൃംഖല.</span><span class="en">A network able to tackle infectious diseases successfully.</span></p></div></div>
+</div></section><section class="block" id="challenges"><div class="wrap">
+<div class="sec-head"><h2><span class="ml">കേരളത്തിലെ ആരോഗ്യമേഖല നേരിടുന്ന വെല്ലുവിളികൾ</span><span class="en">Challenges facing Kerala's health sector</span></h2></div>
+<p class="intro"><span class="ml">ജീവിതശൈലി രോഗങ്ങളുടെ വർദ്ധിച്ചുവരുന്ന തോത്</span><span class="en">The rising rate of lifestyle diseases</span></p><div class="grid g3"><div class="card red"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.3 0z"/></svg></span><span class="ml">പ്രമേഹം</span><span class="en">Diabetes</span></h3><div class="stat" style="font-size:24px;margin:6px 0"><span class="ml">നാലിൽ ഒരാൾക്ക് (25%)</span><span class="en">1 in 4 people (25%)</span></div><ul><li><span class="ml">ദേശീയ ശരാശരിയെക്കാൾ 2 ഇരട്ടി</span><span class="en">Twice the national average</span></li><li><span class="ml">നഗരം: 24.7% | ഗ്രാമം: 23%</span><span class="en">Urban: 24.7% | Rural: 23%</span></li><li><span class="ml">പ്രതിവർഷം 17,520 പേരുടെ കാല് മുറിച്ചു മാറ്റുന്നു</span><span class="en">17,520 people lose a leg to amputation every year</span></li></ul></div><div class="card red"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="ml">രക്തസമ്മർദ്ദം (BP)</span><span class="en">Blood pressure (BP)</span></h3><div class="stat" style="font-size:24px;margin:6px 0"><span class="ml">പത്തിൽ 4 പേർക്ക് (40%)</span><span class="en">4 in 10 people (40%)</span></div><ul><li><span class="ml">നഗരപ്രദേശങ്ങളിൽ: 44.6%</span><span class="en">Urban areas: 44.6%</span></li><li><span class="ml">ഗ്രാമീണമേഖലയിൽ: 44%</span><span class="en">Rural areas: 44%</span></li><li><span class="ml">ഉയർന്ന രക്തസമ്മർദ്ദം മൂലം ഹൃദ്രോഗ സാധ്യത വർദ്ധിക്കുന്നു</span><span class="en">High BP raises the risk of heart disease</span></li></ul></div><div class="card red"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.3 0z"/></svg></span><span class="ml">കൊളസ്ട്രോൾ</span><span class="en">Cholesterol</span></h3><div class="stat" style="font-size:24px;margin:6px 0"><span class="ml">രണ്ടിൽ ഒരാൾക്ക് (50%)</span><span class="en">1 in 2 people (50%)</span></div><ul><li><span class="ml">നഗരപ്രദേശങ്ങളിൽ: 51.7%</span><span class="en">Urban areas: 51.7%</span></li><li><span class="ml">ഗ്രാമീണമേഖലയിൽ: 45%</span><span class="en">Rural areas: 45%</span></li><li><span class="ml">പകുതിയോളം ജനസംഖ്യയെ ബാധിക്കുന്ന ഗുരുതര സാഹചര്യം</span><span class="en">A serious situation affecting about half the population</span></li></ul></div></div><div class="grid g3" style="margin-top:16px"><div class="card red"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3C4 3 3 7 3 11s2 8 5 8 4-3 4-5-2-3-2-5 2-6-2-6z"/><path d="M16 3c4 0 5 4 5 8s-2 8-5 8"/></svg></span><div class="stat" style="margin-top:10px">2,18,140 <small><span class="ml"></span><span class="en"></span></small></div><div class="stat-label"><span class="ml">ഡയാലിസിസ് രോഗികൾ</span><span class="en">Dialysis patients</span></div><p style="color:var(--muted);font-size:15px"><span class="ml"></span><span class="en"></span></p></div><div class="card red"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div class="stat" style="margin-top:10px">88,460 <small><span class="ml"></span><span class="en"></span></small></div><div class="stat-label"><span class="ml">വർഷത്തിൽ കാൻസർ രോഗികൾ</span><span class="en">New cancer patients a year</span></div><p style="color:var(--muted);font-size:15px"><span class="ml"></span><span class="en"></span></p></div><div class="card red"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><div class="stat" style="margin-top:10px">74% <small><span class="ml"></span><span class="en"></span></small></div><div class="stat-label"><span class="ml">ജീവിതശൈലി രോഗബാധിതർ</span><span class="en">Have lifestyle diseases</span></div><p style="color:var(--muted);font-size:15px"><span class="ml">100-ൽ 74 പേർ</span><span class="en">74 out of 100 people</span></p></div></div><blockquote class="quote red"><span class="ml">“കേരളത്തിലെ മൊത്തം മരണങ്ങളിൽ 50 ശതമാനവും ജീവിതശൈലി രോഗങ്ങൾ മൂലമാണ്.”</span><span class="en">“Half of all deaths in Kerala are caused by lifestyle diseases.”</span></blockquote><div class="btns" style="margin-top:22px"><a class="btn green" href="lifestyle.html"><span class="ml">ജീവിതശൈലി രോഗങ്ങളെക്കുറിച്ച് കൂടുതൽ</span><span class="en">More on lifestyle diseases</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+</div></section><section class="block alt" id="why-parishad"><div class="wrap">
+<div class="sec-head"><h2><span class="ml">എന്തുകൊണ്ട് പരിഷത്ത് ഇക്കാര്യങ്ങൾ നിങ്ങളുടെ വീട്ടുമുറ്റത്ത് വന്ന് പറയുന്നു?</span><span class="en">Why is the Parishad bringing this to your courtyard?</span></h2></div>
+<p class="intro"><span class="ml">കേരളം രോഗാതുരമായി കൊണ്ടിരിക്കുന്നു — ആരോഗ്യ വ്യവസായത്തിന്റെ വിളനിലമായി മാറുന്നു.</span><span class="en">Kerala is becoming a sick society — and a fertile ground for the health industry.</span></p><div class="split"><div class="grid g2"><div class="card red"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span><span class="ml">കോർപ്പറേറ്റ് വൽക്കരണവും തകർച്ചയും</span><span class="en">Corporatisation and decline</span></h3><ul><li><span class="ml">വൻകിട കോർപ്പറേറ്റ് ആശുപത്രികൾക്ക് വലിയ വളർച്ച</span><span class="en">Big corporate hospitals are growing fast</span></li><li><span class="ml">പ്രധാന ഹോസ്പിറ്റലുകൾ എല്ലാം ആഗോള ഭീമന്മാരുടെ പിടിയിൽ</span><span class="en">Major hospitals are in the hands of global giants</span></li><li><span class="ml">പൊതുജനാരോഗ്യ സംവിധാനങ്ങളുടെ തകർച്ച</span><span class="en">Public health systems are weakening</span></li></ul></div><div class="card red"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="ml">ചെറു ക്ലിനിക്കുകളുടെ പൂട്ടൽ</span><span class="en">Small clinics closing</span></h3><p><span class="ml">പ്രാദേശികമായ ചെറുകിട ചികിത്സാ കേന്ദ്രങ്ങൾ വൻതോതിൽ അടച്ചുപൂട്ടപ്പെടുന്നു. <b>1306 ക്ലിനിക്കുകളും 444 ചെറു ആശുപത്രികളും</b> പൂട്ടേണ്ടി വന്നു.</span><span class="en">Local small treatment centres are closing in large numbers. <b>1,306 clinics and 444 small hospitals</b> have had to close.</span></p></div><div class="card red"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4"/></svg></span><span class="ml">വർദ്ധിക്കുന്ന സാമ്പത്തിക ബാദ്ധ്യത</span><span class="en">Rising financial burden</span></h3><ul><li><span class="ml">വരുമാനത്തിന്റെ പകുതിയും ചികിത്സയ്ക്കായി ചെലവഴിക്കേണ്ടി വരുന്നു</span><span class="en">Half of income has to be spent on treatment</span></li><li><span class="ml">സാധാരണ കുടുംബങ്ങളുടെ സാമ്പത്തിക ഭദ്രത തകരുന്നു</span><span class="en">Ordinary families lose their financial security</span></li><li><span class="ml">അനാവശ്യ പണച്ചെലവുള്ള പരിശോധനകളിലേക്ക് ജനങ്ങൾ തള്ളപ്പെടുന്നു</span><span class="en">People are pushed into costly, unnecessary tests</span></li></ul></div><div class="card top"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="ml">പരിഹാരവും യാഥാർത്ഥ്യവും</span><span class="en">The solution and the reality</span></h3><ul><li><span class="ml">രോഗാവസ്ഥകൾ പ്രൈമറി ഹെൽത്ത് സെന്ററിലും കുടുംബാരോഗ്യ കേന്ദ്രങ്ങളിലും പരിഹരിക്കപ്പെടാവുന്നതാണ്</span><span class="en">Most conditions can be handled at primary and family health centres</span></li><li><span class="ml">എന്നാൽ ഇന്ന് എല്ലാ രോഗാവസ്ഥകളും സൂപ്പർ സ്പെഷ്യാലിറ്റികളിലേക്കും ഉയർന്ന ചെലവുകളിലേക്കും വലിച്ചിഴയ്ക്കപ്പെടുന്നു</span><span class="en">But today every condition is dragged to super-speciality hospitals and high costs</span></li></ul></div></div><img class="photo tall" src="images/ag/health-care.jpg" alt="" loading="lazy"></div>
+</div></section><section class="block" id="real-health"><div class="wrap">
+<div class="sec-head"><h2><span class="ml">എന്താണ് യഥാർത്ഥ ആരോഗ്യം?</span><span class="en">What is real health?</span></h2></div>
+<div class="split rev"><img class="photo tall" src="images/ag/real-health.jpg" alt="" loading="lazy"><div><div class="card red"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg></span><span class="ml">ആരോഗ്യം എന്നത് ഇതല്ല</span><span class="en">Health is not this</span></h3><div class="stat" style="font-size:24px;color:var(--red);margin:4px 0"><span class="ml">ഡോക്ടർ + ആശുപത്രി + മരുന്ന്</span><span class="en">Doctor + Hospital + Medicine</span></div><p><span class="ml">രോഗ ചികിത്സ മാത്രം ആരോഗ്യത്തിന് പൂർണ്ണത നൽകുന്നില്ല.</span><span class="en">Treating disease alone does not make a person fully healthy.</span></p></div><div style="height:16px"></div><div class="card top"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><polyline points="22 4 12 14 9 11"/></svg></span><span class="ml">യഥാർത്ഥ ആരോഗ്യം എന്നാൽ</span><span class="en">Real health means</span></h3><ul class="pill-list" style="margin-top:10px"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg><span class="ml">സമീകൃത ഭക്ഷണം</span><span class="en">Balanced food</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M7 22l3-7 3 3v4"/><path d="M8 12l2-4 4-1 3 3 3 1"/><path d="M10 15l-1-4"/></svg><span class="ml">വ്യായാമം</span><span class="en">Exercise</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="ml">വിശ്രമം</span><span class="en">Rest</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg><span class="ml">ലഹരി വിമുക്ത ജീവിതം</span><span class="en">A life free of addiction</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg><span class="ml">സന്തോഷം</span><span class="en">Happiness</span></li></ul></div><div class="btns" style="margin-top:20px"><a class="btn green" href="food.html"><span class="ml">ആരോഗ്യകരമായ ഭക്ഷണം</span><span class="en">Healthy food</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="btn line" href="recipes.html"><span class="ml">വിഭവങ്ങൾ കാണുക</span><span class="en">See the recipes</span></a></div></div></div>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div>
+  <div class="foot-brand"><img class="kssp" src="images/logo/kssp-white.png" alt="KSSP"><img class="ag" src="images/logo/arogyagramam.png" alt="ആരോഗ്യഗ്രാമം"></div>
+  <p style="margin:14px 0 0"><span class="ml"><b>കേരള ശാസ്ത്രസാഹിത്യ പരിഷത്ത്</b><br>തൃശൂർ ജില്ലാ സമ്മേളനം · വടക്കാഞ്ചേരി മേഖല – ഏപ്രിൽ 2027<br>ആരോഗ്യഗ്രാമം – വീട്ടുമുറ്റസദസ്സ്</span><span class="en"><b>Kerala Sasthra Sahithya Parishad</b><br>Thrissur District Conference · Wadakkanchery Region – April 2027<br>Arogya Gramam – Courtyard Gatherings</span></p>
+ </div>
+ <div><h4><span class="ml">പേജുകൾ</span><span class="en">Pages</span></h4><ul><li><a href="index.html"><span class="ml">ഹോം</span><span class="en">Home</span></a></li><li><a href="lifestyle.html"><span class="ml">ജീവിതശൈലി രോഗങ്ങൾ</span><span class="en">Lifestyle Diseases</span></a></li><li><a href="food.html"><span class="ml">ഭക്ഷണവും പോഷണവും</span><span class="en">Food & Nutrition</span></a></li><li><a href="recipes.html"><span class="ml">ആരോഗ്യകരമായ വിഭവങ്ങൾ</span><span class="en">Healthy Recipes</span></a></li><li><a href="apps.html"><span class="ml">ആപ്പുകൾ & ഡൗൺലോഡ്</span><span class="en">Apps & Downloads</span></a></li></ul></div>
+ <div><h4><span class="ml">ഡൗൺലോഡ്</span><span class="en">Downloads</span></h4><ul>
+  <li><a href="https://expo.dev/artifacts/eas/Q3w1FLl1xq9H7rlDX4MkuLHMJINJp6GGFUceUdbXf3s.apk"><span class="ml">KSSP ആരോഗ്യം ആപ്പ് (Android)</span><span class="en">KSSP Arogyam app (Android)</span></a></li>
+  <li><a href="downloads/Arogyam-Healthy-Recipes-Malayalam.pdf" download><span class="ml">വിഭവങ്ങൾ – മലയാളം PDF</span><span class="en">Recipes – Malayalam PDF</span></a></li>
+  <li><a href="downloads/Arogyam-Healthy-Recipes-English.pdf" download><span class="ml">വിഭവങ്ങൾ – English PDF</span><span class="en">Recipes – English PDF</span></a></li>
+  <li><a href="downloads/Arogya-Gramam-Presentation.pdf" download><span class="ml">ആരോഗ്യഗ്രാമം അവതരണം (PDF)</span><span class="en">Arogya Gramam presentation (PDF)</span></a></li>
+ </ul></div>
 </div>
+<p class="disc"><span class="ml">ഈ വെബ്സൈറ്റിലെ വിവരങ്ങൾ ആരോഗ്യ ബോധവൽക്കരണത്തിന് മാത്രമുള്ളതാണ്. രോഗനിർണ്ണയത്തിനും ചികിത്സയ്ക്കും ഡോക്ടറെ സമീപിക്കുക.</span><span class="en">The information on this website is for health awareness only. Please see a doctor for diagnosis and treatment.</span></p>
+<div class="credit"><span><span class="ml">വികസിപ്പിച്ചത്: <b>കേരള ശാസ്ത്രസാഹിത്യ പരിഷത്ത്, ആര്യമ്പാടം യൂണിറ്റ്</b></span><span class="en">Developed by <b>Kerala Sasthra Sahithya Parishad, Aryampadam Unit</b></span></span><span>© 2027 KSSP</span></div>
+</div></footer>
+<script src="site.js"></script>
 
-<main class="wrap" id="recipes"></main>
-
-<footer>
-  <div class="wrap">
-    <p id="disclaimer"></p>
-    <div class="dl" id="dl-bottom"></div>
-  </div>
-</footer>
-
-<script src="data.js"></script>
-<script>
-(function(){
-  var D = window.AROGYAM;
-  var PDF = { ml: "downloads/Arogyam-Healthy-Recipes-Malayalam.pdf", en: "downloads/Arogyam-Healthy-Recipes-English.pdf" };
-  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
-
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function getLang(){
-    var q = new URLSearchParams(location.search).get("lang");
-    if (q === "ml" || q === "en") return q;
-    try { var s = localStorage.getItem("arogyam-lang"); if (s === "ml" || s === "en") return s; } catch(e){}
-    return "ml";
-  }
-  function nutTable(rows){
-    return '<table class="nut">' + rows.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join("") + '</table>';
-  }
-  function dlButtons(t, lang){
-    var first = lang === "en" ? "en" : "ml", second = first === "ml" ? "en" : "ml";
-    var label = { ml: t.downloadMl, en: t.downloadEn };
-    return '<a class="btn primary" href="'+PDF[first]+'" download>'+icon+esc(label[first])+'</a>' +
-           '<a class="btn ghost" href="'+PDF[second]+'" download>'+icon+esc(label[second])+'</a>';
-  }
-
-  function render(lang){
-    var t = D.ui[lang];
-    document.documentElement.lang = lang;
-    document.querySelector("header.hero").style.setProperty("--cover", "url(" + D.cover + ")");
-    document.getElementById("org").textContent = t.org;
-    document.getElementById("title").textContent = t.title;
-    document.getElementById("motto").textContent = t.motto;
-    document.getElementById("list-title").textContent = t.list;
-    document.getElementById("list-count").textContent = D.recipes.length + " " + t.count;
-    document.getElementById("disclaimer").textContent = t.disclaimer;
-    document.getElementById("dl-top").innerHTML = dlButtons(t, lang);
-    document.getElementById("dl-bottom").innerHTML = dlButtons(t, lang);
-    document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
-
-    document.getElementById("toc").innerHTML = D.recipes.map(function(r, i){
-      return '<li><a href="#'+r.id+'"><span class="tw"><img class="thumb" src="'+r.image+'" alt="" loading="lazy"><span class="num">'+(i+1)+'</span></span><span>'+esc(r[lang].title)+'</span></a></li>';
-    }).join("");
-
-    document.getElementById("recipes").innerHTML = D.recipes.map(function(r, i){
-      var x = r[lang], main = "";
-      if (x.ingredients.length) main += '<h3>'+esc(t.ingredients)+'</h3><ul class="ing">' + x.ingredients.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("") + '</ul>';
-      if (x.method.length) main += '<h3>'+esc(t.method)+'</h3><ol class="steps">' + x.method.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("") + '</ol>';
-      if (x.notes.length) main += '<div class="notes"><h3>'+esc(t.notes)+'</h3><ul>' + x.notes.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("") + '</ul></div>';
-      var side = '<h3>'+esc(t.nutrition)+'</h3>' + nutTable(x.nutrition);
-      if (x.breakdown) side += '<div class="bd"><h4>'+esc(t.breakdown)+'</h4>' + nutTable(x.breakdown) + '</div>';
-      return '<article class="recipe" id="'+r.id+'">' +
-        '<img class="photo" src="'+r.image+'" alt="'+esc(x.title)+'" loading="lazy">' +
-        '<div class="r-head"><h2><span class="num">'+(i+1)+'</span>'+esc(x.title)+'</h2>' +
-        '<div class="tags">' + x.tags.map(function(g){ return '<span class="tag">'+esc(g)+'</span>'; }).join("") + '</div>' +
-        '<div class="serving">'+esc(x.serving)+'</div></div>' +
-        '<div class="r-body"><div class="r-main">'+main+'</div><aside class="r-side">'+side+'</aside></div>' +
-        '<a class="totop" href="#top">↑ '+esc(t.top)+'</a></article>';
-    }).join("");
-  }
-
-  var lang = getLang();
-  render(lang);
-  document.querySelectorAll(".langs button").forEach(function(b){
-    b.addEventListener("click", function(){
-      lang = b.dataset.lang;
-      try { localStorage.setItem("arogyam-lang", lang); } catch(e){}
-      var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
-      render(lang);
-    });
-  });
-})();
-</script>
 </body>
 </html>

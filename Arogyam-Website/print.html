@@ -16,7 +16,7 @@
   .rec{break-before:page;break-inside:avoid}
 
   .cover{border-radius:14px;background:linear-gradient(160deg,#2f5535,#4b7a50 70%,#6b9a68);color:#fff;padding:26px 28px 30px}
-  .cover-img{display:block;width:100%;height:70mm;object-fit:cover;object-position:70% center;border-radius:14px;margin-top:10px}
+  .cover-img{display:block;width:100%;height:60mm;object-fit:cover;object-position:70% center;border-radius:14px;margin-top:10px}
   .photo{display:block;width:100%;height:64mm;object-fit:cover;object-position:center 62%;border-radius:12px;margin-top:10px}
   .cover .org{font-size:10.5pt;opacity:.9}
   .cover h1{font-size:34pt;margin-top:26px}
@@ -68,7 +68,7 @@
   var html = '<section class="page"><div class="cover"><div class="org">'+esc(t.org)+'</div><h1>'+esc(t.title)+'</h1><div class="motto">'+esc(t.motto)+'</div></div><img class="cover-img" src="'+D.cover+'" alt="">' +
     '<div class="toc"><h2>'+esc(t.list)+'</h2><ol>' + D.recipes.map(function(r,i){
       return '<li><span class="n">'+(i+1)+'</span><span class="t">'+esc(r[lang].title)+'</span></li>';
-    }).join("") + '</ol></div><p class="disc">'+esc(t.disclaimer)+'</p></section>';
+    }).join("") + '</ol></div><p class="disc">'+esc(t.disclaimer)+'</p><p class="disc" style="margin-top:6px;font-weight:600;color:#3f6b45">'+esc(t.credit)+'</p></section>';
   html += D.recipes.map(function(r,i){
     var x = r[lang], m = "";
     if (x.ingredients.length) m += '<h3>'+esc(t.ingredients)+'</h3><ul>' + x.ingredients.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("") + '</ul>';
